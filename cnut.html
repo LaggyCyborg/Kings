@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cnut the Great — King of the North Sea Empire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & TOKENS ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0d0a07;
+      --parchment:  #f5ead6;
+      --cream:      #fdf6e8;
+      --gold:       #c8922a;
+      --gold-light: #e8b84b;
+      --gold-pale:  #f5dea0;
+      --rust:       #8b2e14;
+      --slate:      #2a3340;
+      --wave:       #1a3a52;
+      --wave-light: #2c5f80;
+      --border:     #c8922a55;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background-color: var(--ink);
+      color: var(--parchment);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ─── CUSTOM CURSOR ──────────────────────────────────────── */
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+      opacity: 0.7;
+    }
+
+    /* ─── NOISE OVERLAY ──────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 500;
+      padding: 1rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(13,10,7,0.95) 0%, transparent 100%);
+      transition: background 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(13,10,7,0.97);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 60%, #1a2e40 0%, #0d0a07 70%);
+    }
+
+    /* animated wave background */
+    .waves-bg {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 45%;
+      opacity: 0.22;
+      overflow: hidden;
+    }
+    .wave-svg { width: 200%; animation: waveScroll 14s linear infinite; }
+    .wave-svg2 { width: 200%; animation: waveScroll 20s linear infinite reverse; margin-top: -80px; opacity: 0.6; }
+    @keyframes waveScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* rune circle decoration */
+    .rune-circle {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.15);
+      animation: runeRotate 80s linear infinite;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .rune-circle::before {
+      content: 'ᚻ ᚱ ᚢ ᚾ ᛖ ᛋ ᚩ ᚠ ᚳ ᚾ ᚢ ᛏ ᚱ ᛖ ᚷ ᛁ ᛋ ᛚ ᚪ ᚾ ᛞ ᛁ ᚳ ᚢ ᚾ ᚢ ᛏ';
+      position: absolute;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: rgba(200,146,42,0.3);
+      letter-spacing: 1.5rem;
+      text-align: center;
+      line-height: 600px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .rune-circle-2 {
+      position: absolute;
+      width: 750px; height: 750px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.08);
+      animation: runeRotate 120s linear infinite reverse;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes runeRotate { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      text-align: center;
+      color: var(--parchment);
+      text-shadow: 0 0 80px rgba(200,146,42,0.35), 0 4px 40px rgba(0,0,0,0.8);
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+      position: relative; z-index: 2;
+    }
+    .hero-title span { color: var(--gold-light); display: block; }
+    .hero-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--gold-pale);
+      margin-top: 1.8rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1s 1s forwards;
+      text-align: center;
+      position: relative; z-index: 2;
+    }
+    .hero-dates {
+      margin-top: 1rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeUp 1s 1.8s forwards;
+    }
+    .hero-scroll span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DIVIDER ────────────────────────────────────────────── */
+    .divider {
+      width: 100%; text-align: center;
+      margin: 3rem 0;
+      position: relative;
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold) 40%, transparent);
+    }
+    .divider-rune {
+      font-size: 1.4rem;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    /* ─── SECTIONS ───────────────────────────────────────────── */
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    /* section label */
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    h2.section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--parchment);
+      line-height: 1.1;
+      margin-bottom: 2.5rem;
+    }
+    h2.section-title em {
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    /* ─── INTRO STRIP ────────────────────────────────────────── */
+    #intro {
+      background: linear-gradient(135deg, #121820 0%, #0d0a07 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr 2px 1fr;
+      gap: 0;
+      text-align: center;
+    }
+    .intro-stat {
+      padding: 3rem 2rem;
+    }
+    .intro-stat .number {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+    }
+    .intro-stat .label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      opacity: 0.6;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    .intro-sep { background: var(--border); }
+
+    /* ─── BIOGRAPHY ──────────────────────────────────────────── */
+    #biography {
+      background: var(--ink);
+    }
+    .bio-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 5rem;
+      align-items: start;
+    }
+    .bio-text p {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: rgba(245,234,214,0.88);
+      margin-bottom: 1.5rem;
+    }
+    .bio-text p:first-of-type::first-letter {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      float: left;
+      line-height: 0.85;
+      margin-right: 0.15em;
+      margin-top: 0.1em;
+      text-shadow: 0 0 30px rgba(232,184,75,0.4);
+    }
+    .bio-text p strong { color: var(--gold-pale); font-weight: 600; }
+
+    /* portrait card */
+    .portrait-card {
+      position: sticky; top: 120px;
+      background: linear-gradient(145deg, #1a1209, #0f0c08);
+      border: 1px solid var(--border);
+      padding: 0;
+      overflow: hidden;
+    }
+    .portrait-image {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #1e2d3a 0%, #0d1820 40%, #2a1a08 100%);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    /* Illustrated portrait using SVG */
+    .portrait-image svg { width: 85%; opacity: 0.9; }
+
+    .portrait-info { padding: 1.8rem 2rem; }
+    .portrait-info h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid rgba(200,146,42,0.15);
+      padding: 0.55rem 0;
+      font-size: 0.88rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-key {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+    .info-val { color: var(--parchment); opacity: 0.85; text-align: right; }
+
+    /* ─── TIMELINE ───────────────────────────────────────────── */
+    #timeline {
+      background: linear-gradient(to bottom, #0d0a07 0%, #111820 100%);
+      border-top: 1px solid var(--border);
+    }
+    .timeline-wrapper {
+      position: relative;
+      padding-left: 3rem;
+    }
+    .timeline-wrapper::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot {
+      position: absolute; left: -3rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      border: 2px solid var(--ink);
+      top: 0.4rem;
+      transform: translateX(-5.5px);
+      box-shadow: 0 0 12px rgba(232,184,75,0.6);
+    }
+    .timeline-year {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-event {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: var(--parchment);
+      margin-bottom: 0.6rem;
+    }
+    .timeline-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(245,234,214,0.7);
+    }
+
+    /* ─── KINGDOMS MAP ───────────────────────────────────────── */
+    #empire {
+      background: var(--ink);
+      border-top: 1px solid var(--border);
+    }
+    .empire-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+    .kingdom-card {
+      background: #100e0b;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .kingdom-card:hover { background: #181410; }
+    .kingdom-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0); transform-origin: top;
+      transition: transform 0.3s ease;
+    }
+    .kingdom-card:hover::before { transform: scaleY(1); }
+    .kingdom-flag {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .kingdom-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+    }
+    .kingdom-year {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 1rem;
+    }
+    .kingdom-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(245,234,214,0.65);
+    }
+
+    /* ─── TIDE LEGEND ────────────────────────────────────────── */
+    #tide {
+      background: linear-gradient(135deg, #0d1820 0%, #0a0d08 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .tide-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .tide-text p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: rgba(245,234,214,0.82);
+      margin-bottom: 1.3rem;
+    }
+    .tide-text blockquote {
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 2rem;
+      margin: 2rem 0;
+      background: rgba(200,146,42,0.06);
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--gold-pale);
+    }
+    .tide-text blockquote cite {
+      display: block;
+      margin-top: 0.8rem;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+    /* wave animation panel */
+    .tide-visual {
+      position: relative;
+      height: 380px;
+      background: linear-gradient(to bottom, #0a1a28 0%, #051018 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .tide-visual canvas { position: absolute; inset: 0; }
+    .tide-throne {
+      position: absolute;
+      bottom: 60px; left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 5;
+    }
+    .tide-throne svg { filter: drop-shadow(0 0 20px rgba(200,146,42,0.4)); }
+
+    /* ─── LEGACY ─────────────────────────────────────────────── */
+    #legacy {
+      background: var(--ink);
+    }
+    .legacy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .legacy-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #120f0c, #0d0a07);
+      transition: border-color 0.3s, transform 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+    }
+    .legacy-card.visible { opacity: 1; transform: translateY(0); }
+    .legacy-card:hover { border-color: var(--gold-light); }
+    .legacy-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .legacy-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .legacy-card p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(245,234,214,0.72);
+    }
+
+    /* ─── DEATH & BURIAL ─────────────────────────────────────── */
+    #death {
+      background: linear-gradient(to bottom, #0d0a07 0%, #060405 100%);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    #death .container { max-width: 780px; }
+    #death p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: rgba(245,234,214,0.78);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #060405;
+      border-top: 1px solid var(--border);
+      padding: 3rem;
+      text-align: center;
+    }
+    footer .footer-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    footer p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      opacity: 0.35;
+    }
+    footer .runes {
+      font-size: 1.5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      letter-spacing: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .container { padding: 0 1.5rem; }
+      .bio-layout { grid-template-columns: 1fr; }
+      .portrait-card { position: static; }
+      .tide-layout { grid-template-columns: 1fr; }
+      .empire-grid { grid-template-columns: 1fr; }
+      .legacy-grid { grid-template-columns: 1fr; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .intro-sep { display: none; }
+      .rune-circle, .rune-circle-2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ── NAV ──────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Cnut</a>
+    <ul class="nav-links">
+      <li><a href="#biography">Biography</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#empire">Empire</a></li>
+      <li><a href="#tide">The Tide Legend</a></li>
+      <li><a href="#legacy">Legacy</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="rune-circle"></div>
+    <div class="rune-circle-2"></div>
+
+    <div class="hero-eyebrow">Rex totius Angliæ et Denemarciæ</div>
+    <h1 class="hero-title">
+      Cnut
+      <span>the Great</span>
+    </h1>
+    <p class="hero-subtitle">King of England · Denmark · Norway · Parts of Sweden</p>
+    <p class="hero-dates">c. 990 — 12 November 1035</p>
+
+    <div class="hero-scroll">
+      <span>Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <div class="waves-bg">
+      <svg class="wave-svg" viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 C240,120 480,40 720,80 C960,120 1200,40 1440,80 L1440,160 L0,160 Z" fill="#1a3a52" opacity="0.6"/>
+        <path d="M0,100 C180,140 360,60 540,100 C720,140 900,60 1080,100 C1260,140 1350,80 1440,100 L1440,160 L0,160 Z" fill="#1a3a52" opacity="0.4"/>
+        <path d="M720,80 C960,120 1200,40 1440,80 C1680,120 1920,40 2160,80 L2160,160 L720,160 Z" fill="#1a3a52" opacity="0.6"/>
+        <path d="M720,100 C900,140 1080,60 1260,100 C1440,140 1620,60 1800,100 C1980,140 2070,80 2160,100 L2160,160 L720,160 Z" fill="#1a3a52" opacity="0.4"/>
+      </svg>
+      <svg class="wave-svg2" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C360,100 720,20 1080,60 C1440,100 1440,60 1440,60 L1440,120 L0,120 Z" fill="#0d1f30" opacity="0.5"/>
+        <path d="M720,60 C1080,100 1440,20 1800,60 C2160,100 2160,60 2160,60 L2160,120 L720,120 Z" fill="#0d1f30" opacity="0.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── INTRO STATS ──────────────────────────────────────── -->
+  <section id="intro">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-stat">
+          <span class="number" data-count="4">0</span>
+          <span class="label">Kingdoms Ruled</span>
+        </div>
+        <div class="intro-sep"></div>
+        <div class="intro-stat">
+          <span class="number" data-count="19">0</span>
+          <span class="label">Age at Conquest of England</span>
+        </div>
+        <div class="intro-sep"></div>
+        <div class="intro-stat">
+          <span class="number" data-count="20">0</span>
+          <span class="label">Years on the English Throne</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BIOGRAPHY ───────────────────────────────────────── -->
+  <section id="biography">
+    <div class="container">
+      <span class="section-label reveal">Biography</span>
+      <h2 class="section-title reveal">The <em>Viking</em> Who<br>Shaped a Nation</h2>
+
+      <div class="bio-layout">
+        <div class="bio-text reveal">
+          <p>
+            Cnut — also spelled Canute — was born around 990 AD, the son of <strong>Sweyn Forkbeard</strong>, King of Denmark, and a Polish princess, Świętosława. Raised in the fierce traditions of Danish royalty, he would grow into one of the most formidable rulers the medieval world had ever seen, forging a North Sea empire that stretched from the fjords of Scandinavia to the rolling hills of England.
+          </p>
+          <p>
+            His entry into English history was dramatic. In <strong>1013</strong>, Cnut accompanied his father Sweyn on a full-scale invasion of England, forcing King Æthelred the Unready into exile in Normandy. But Sweyn died suddenly in February 1014, and the Danish fleet — with a teenage Cnut at its head — was compelled to return to Denmark. Before departing, Cnut reportedly cut off the ears and noses of the English hostages his father had collected, a brutal demonstration of power that heralded what was to come.
+          </p>
+          <p>
+            Cnut returned to England in <strong>1015</strong> with a formidable fleet of two hundred warships and ten thousand warriors. Æthelred's son <strong>Edmund Ironside</strong> mounted a heroic resistance, defeating Cnut in several engagements and earning a fearsome reputation of his own. The two warriors eventually reached an agreement: the kingdom would be divided, with Edmund taking Wessex and Cnut the rest. But Edmund died just weeks later, in November 1016, and Cnut became <strong>King of all England</strong> — aged barely twenty-two.
+          </p>
+          <p>
+            What followed surprised everyone. Rather than ruling as a conqueror, Cnut sought to be an <strong>English king</strong> in the Anglo-Saxon tradition. He issued law codes, collected taxes, patronised the Church, and married <strong>Emma of Normandy</strong>, Æthelred's widow — a politically astute move that linked him to the existing royal line. He divided England into four great earldoms and placed trusted men, both Danish and English, in charge. He even undertook a pilgrimage to Rome in <strong>1027</strong>, attending the coronation of Holy Roman Emperor Conrad II and writing to the English people about the dignified reception he received from kings and princes.
+          </p>
+          <p>
+            His empire eventually encompassed <strong>England, Denmark, Norway, and parts of Sweden</strong> — a North Sea empire that dominated the commerce, politics, and military power of northern Europe. He used diplomatic marriages, military force, and shrewd political alliances to hold it together. At his height, Cnut was arguably the most powerful ruler in the Christian world outside of the Holy Roman Emperor himself.
+          </p>
+          <p>
+            He died on <strong>12 November 1035</strong> at Shaftesbury, aged around forty — still in the prime of his political life. He was buried at the Old Minster in Winchester, one of the most sacred sites in Anglo-Saxon England, a final symbol of his complete absorption into the kingdom he had conquered and made his own.
+          </p>
+        </div>
+
+        <!-- portrait card -->
+        <div class="portrait-card reveal">
+          <div class="portrait-image">
+            <!-- SVG stylised portrait of Cnut -->
+            <svg viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
+              <!-- background glow -->
+              <defs>
+                <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+                  <stop offset="0%" stop-color="#c8922a" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </radialGradient>
+                <radialGradient id="skin" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#d4956a"/>
+                  <stop offset="100%" stop-color="#a86b45"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="130" cy="140" rx="100" ry="140" fill="url(#glow)"/>
+              <!-- body / robes -->
+              <path d="M50,340 L50,220 Q50,200 65,195 L100,180 L130,195 L160,180 L195,195 Q210,200 210,220 L210,340 Z" fill="#1a2a3a"/>
+              <path d="M65,195 L100,180 L130,195 L100,260 Z" fill="#2a3d50"/>
+              <path d="M195,195 L160,180 L130,195 L160,260 Z" fill="#2a3d50"/>
+              <!-- gold trim -->
+              <path d="M50,220 Q50,200 65,195 L100,180 L130,195 L160,180 L195,195 Q210,200 210,220" fill="none" stroke="#c8922a" stroke-width="2.5"/>
+              <line x1="130" y1="195" x2="130" y2="320" stroke="#c8922a" stroke-width="1.5" opacity="0.5"/>
+              <!-- neck -->
+              <rect x="112" y="170" width="36" height="25" rx="4" fill="#b8703e"/>
+              <!-- head -->
+              <ellipse cx="130" cy="150" rx="50" ry="58" fill="url(#skin)"/>
+              <!-- beard -->
+              <path d="M95,175 Q105,210 130,220 Q155,210 165,175" fill="#8b5e3c"/>
+              <!-- moustache -->
+              <path d="M108,172 Q119,180 130,178 Q141,180 152,172" fill="#7a4e30" stroke="#7a4e30" stroke-width="1"/>
+              <!-- eyes -->
+              <ellipse cx="113" cy="147" rx="7" ry="5" fill="white"/>
+              <ellipse cx="147" cy="147" rx="7" ry="5" fill="white"/>
+              <circle cx="114" cy="148" r="3.5" fill="#2a1a0a"/>
+              <circle cx="148" cy="148" r="3.5" fill="#2a1a0a"/>
+              <circle cx="115" cy="147" r="1" fill="white"/>
+              <circle cx="149" cy="147" r="1" fill="white"/>
+              <!-- eyebrows -->
+              <path d="M106,140 Q113,136 120,139" fill="none" stroke="#7a4e30" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M140,139 Q147,136 154,140" fill="none" stroke="#7a4e30" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- nose -->
+              <path d="M128,150 L124,168 Q130,172 136,168 L132,150" fill="#a8603a" opacity="0.6"/>
+              <!-- crown -->
+              <path d="M82,120 L82,102 L90,110 L100,95 L110,108 L120,90 L130,105 L140,90 L150,108 L160,95 L170,110 L178,102 L178,120 Z" fill="#c8922a"/>
+              <!-- crown jewels -->
+              <circle cx="120" cy="95" r="4" fill="#e84040"/>
+              <circle cx="130" cy="90" r="4" fill="#40a0e8"/>
+              <circle cx="140" cy="95" r="4" fill="#40e870"/>
+              <!-- crown band -->
+              <rect x="82" y="116" width="96" height="10" rx="3" fill="#a87020"/>
+              <rect x="82" y="116" width="96" height="10" rx="3" fill="none" stroke="#e8b84b" stroke-width="1"/>
+              <!-- sceptre -->
+              <line x1="185" y1="320" x2="185" y2="195" stroke="#c8922a" stroke-width="4"/>
+              <circle cx="185" cy="190" r="10" fill="#e8b84b"/>
+              <path d="M175,190 L185,175 L195,190 Z" fill="#c8922a"/>
+              <!-- orb / shield hints -->
+              <circle cx="75" cy="230" r="25" fill="#1a2a3a" stroke="#c8922a" stroke-width="1.5"/>
+              <path d="M65,225 L75,215 L85,225 L85,235 Q75,245 65,235 Z" fill="#2a3d50"/>
+            </svg>
+          </div>
+          <div class="portrait-info">
+            <h3>Cnut the Great</h3>
+            <div class="info-row">
+              <span class="info-key">Born</span>
+              <span class="info-val">c. 990 AD</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Died</span>
+              <span class="info-val">12 Nov 1035</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Dynasty</span>
+              <span class="info-val">House of Denmark</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Father</span>
+              <span class="info-val">Sweyn Forkbeard</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Spouse</span>
+              <span class="info-val">Emma of Normandy</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Religion</span>
+              <span class="info-val">Christianity</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Buried</span>
+              <span class="info-val">Winchester Cathedral</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TIMELINE ─────────────────────────────────────────── -->
+  <section id="timeline">
+    <div class="container">
+      <span class="section-label reveal">Chronology</span>
+      <h2 class="section-title reveal">A Life of <em>Conquest</em><br>& Kingship</h2>
+
+      <div class="timeline-wrapper">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">c. 990 AD</div>
+          <div class="timeline-event">Birth of Cnut</div>
+          <div class="timeline-desc">Born to Sweyn Forkbeard, King of Denmark, and a Polish princess. Raised in the Viking court, immersed in the politics and warfare of the Norse world.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1013</div>
+          <div class="timeline-event">First Invasion of England</div>
+          <div class="timeline-desc">Cnut joins his father Sweyn Forkbeard's conquest of England. King Æthelred the Unready flees to Normandy. Sweyn is recognised as King of England, but dies just five weeks later in February 1014.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1015</div>
+          <div class="timeline-event">Return & Reconquest</div>
+          <div class="timeline-desc">Cnut returns with 200 longships and a hardened army. He ravages Wessex, establishes a base in the north, and begins the systematic military subjugation of England against the resistance of Edmund Ironside.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1016</div>
+          <div class="timeline-event">King of All England</div>
+          <div class="timeline-desc">After a series of battles culminating at Assandun in Essex — one of the bloodiest fights in English history — Cnut and Edmund agree to divide England. Edmund dies weeks later, and Cnut is acclaimed sole king at the age of around twenty-two.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1017</div>
+          <div class="timeline-event">Marriage to Emma of Normandy</div>
+          <div class="timeline-desc">Cnut marries Emma, the widow of the defeated King Æthelred. The politically brilliant match consolidates his legitimacy and connects him to the Norman court. He sets aside his first wife, Ælfgifu of Northampton.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1018</div>
+          <div class="timeline-event">King of Denmark</div>
+          <div class="timeline-desc">Following the death of his brother Harald, Cnut inherits the Danish throne, uniting England and Denmark under a single crown for the first time. He dismisses most of his Danish army, paying them from a massive tribute levied on England.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1027</div>
+          <div class="timeline-event">Pilgrimage to Rome</div>
+          <div class="timeline-desc">Cnut makes a celebrated pilgrimage to Rome, attending the coronation of Holy Roman Emperor Conrad II. He writes a famous letter to the English people describing his meetings with kings and pope, and negotiating trade rights for English merchants.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1028</div>
+          <div class="timeline-event">Conquest of Norway</div>
+          <div class="timeline-desc">Cnut leads a fleet to Norway and forces King Olaf II into exile. He is recognised as King of Norway, completing his North Sea empire. Olaf dies attempting to retake his kingdom the following year, and is later canonised as a saint.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">1035</div>
+          <div class="timeline-event">Death at Shaftesbury</div>
+          <div class="timeline-desc">Cnut dies at Shaftesbury on 12 November, aged around forty. His empire immediately fractures among his sons. He is buried at the Old Minster, Winchester, one of the holiest sites in Anglo-Saxon England.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EMPIRE ────────────────────────────────────────────── -->
+  <section id="empire">
+    <div class="container">
+      <span class="section-label reveal">The North Sea Empire</span>
+      <h2 class="section-title reveal">Four <em>Crowns</em>,<br>One King</h2>
+
+      <div class="empire-grid reveal">
+        <div class="kingdom-card">
+          <span class="kingdom-flag">🏰</span>
+          <div class="kingdom-name">England</div>
+          <div class="kingdom-year">RULED FROM 1016</div>
+          <p class="kingdom-desc">The jewel of his empire. Cnut ruled England for nearly twenty years, issuing law codes, building churches, and governing with a sophistication that surprised those who expected Viking savagery. He divided the realm into four great earldoms — Wessex, Mercia, Northumbria, and East Anglia — and maintained the existing Anglo-Saxon administrative machinery.</p>
+        </div>
+        <div class="kingdom-card">
+          <span class="kingdom-flag">⚔️</span>
+          <div class="kingdom-name">Denmark</div>
+          <div class="kingdom-year">RULED FROM 1018</div>
+          <p class="kingdom-desc">The ancestral heartland of his power. Cnut inherited the Danish throne from his brother Harald in 1018, uniting the two kingdoms under one crown. Denmark provided his naval strength and supplied the warriors who underpinned his authority across the North Sea world.</p>
+        </div>
+        <div class="kingdom-card">
+          <span class="kingdom-flag">🌊</span>
+          <div class="kingdom-name">Norway</div>
+          <div class="kingdom-year">RULED FROM 1028</div>
+          <p class="kingdom-desc">Won by force of arms and political cunning. Cnut expelled King Olaf II and was recognised as King of Norway in 1028. He installed his son Sweyn as regent, but Norwegian resistance never fully subsided — Cnut's hold on the kingdom was the most tenuous of his realms and ultimately died with him.</p>
+        </div>
+        <div class="kingdom-card">
+          <span class="kingdom-flag">🌲</span>
+          <div class="kingdom-name">Parts of Sweden</div>
+          <div class="kingdom-year">INFLUENCE c. 1026–1035</div>
+          <p class="kingdom-desc">Following his victory at the Battle of Holy River (c. 1026) against a combined Norwegian-Swedish alliance, Cnut exercised suzerainty over parts of Sweden. While never fully conquered, Swedish rulers acknowledged his dominance across the region, completing his title as "King of all England and Denmark and of the Norwegians and of some of the Swedes."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE TIDE LEGEND ──────────────────────────────────── -->
+  <section id="tide">
+    <div class="container">
+      <div class="tide-layout">
+        <div class="tide-text reveal">
+          <span class="section-label">The Famous Legend</span>
+          <h2 class="section-title">Commanding<br>the <em>Waves</em></h2>
+          <p>
+            Of all the stories told about Cnut, one has endured above all others: the king who commanded the sea to stop. The tale has been told for nearly a thousand years, misunderstood by almost as many.
+          </p>
+          <blockquote>
+            "Let all men know how empty and worthless is the power of kings, for there is none worthy of the name, but He whom heaven, earth, and sea obey by eternal laws."
+            <cite>— Cnut the Great, according to Henry of Huntingdon (c. 1129)</cite>
+          </blockquote>
+          <p>
+            The earliest written account, by the twelfth-century historian <strong>Henry of Huntingdon</strong>, is clear: Cnut commanded the tide <em>knowing it would not obey</em>. The act was a deliberate demonstration of humility — a rebuke to the fawning courtiers who called him master of sea and land. When the waves, inevitably, soaked his robes, he turned to his assembled nobles and delivered his speech on the limits of earthly power.
+          </p>
+          <p>
+            Cnut then removed his crown, placed it upon the altar at Winchester, and reportedly never wore it again. The story reveals a king acutely aware of the theatre of power — and sophisticated enough to use theatre to project wisdom rather than mere strength.
+          </p>
+        </div>
+        <div class="tide-visual reveal">
+          <canvas id="waveCanvas"></canvas>
+          <div class="tide-throne">
+            <!-- throne / king silhouette -->
+            <svg width="120" height="160" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <!-- throne back -->
+              <rect x="15" y="40" width="90" height="80" rx="5" fill="#1a2a3a" stroke="#c8922a" stroke-width="1.5"/>
+              <rect x="25" y="45" width="70" height="60" rx="3" fill="#0d1820"/>
+              <!-- armrests -->
+              <rect x="10" y="90" width="20" height="8" rx="3" fill="#c8922a"/>
+              <rect x="90" y="90" width="20" height="8" rx="3" fill="#c8922a"/>
+              <!-- legs -->
+              <rect x="20" y="118" width="12" height="30" rx="2" fill="#1a2a3a" stroke="#c8922a" stroke-width="1"/>
+              <rect x="88" y="118" width="12" height="30" rx="2" fill="#1a2a3a" stroke="#c8922a" stroke-width="1"/>
+              <!-- figure -->
+              <!-- robes -->
+              <path d="M35,118 L40,68 L60,62 L80,68 L85,118 Z" fill="#2a3d50"/>
+              <!-- head -->
+              <circle cx="60" cy="54" r="16" fill="#b8703e"/>
+              <!-- crown -->
+              <path d="M44,46 L44,38 L49,43 L54,34 L60,40 L66,34 L71,43 L76,38 L76,46 Z" fill="#c8922a"/>
+              <!-- crown gems -->
+              <circle cx="54" cy="36" r="2.5" fill="#e84040"/>
+              <circle cx="60" cy="33" r="2.5" fill="#40a0e8"/>
+              <circle cx="66" cy="36" r="2.5" fill="#40e870"/>
+              <!-- arm raise -->
+              <line x1="40" y1="78" x2="22" y2="98" stroke="#b8703e" stroke-width="6" stroke-linecap="round"/>
+              <line x1="80" y1="78" x2="98" y2="98" stroke="#b8703e" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LEGACY ────────────────────────────────────────────── -->
+  <section id="legacy">
+    <div class="container">
+      <span class="section-label reveal">Enduring Impact</span>
+      <h2 class="section-title reveal">The <em>Legacy</em> of Cnut</h2>
+
+      <div class="legacy-grid">
+        <div class="legacy-card">
+          <span class="legacy-icon">📜</span>
+          <h3>Law & Governance</h3>
+          <p>Cnut issued sweeping law codes that fused Danish and Anglo-Saxon tradition. His legislation shaped English common law and demonstrated that conquest need not mean destruction — a model of adaptive rule that influenced generations of monarchs.</p>
+        </div>
+        <div class="legacy-card" style="transition-delay: 0.1s">
+          <span class="legacy-icon">⛪</span>
+          <h3>Church Patronage</h3>
+          <p>A generous patron of the Church, Cnut founded and endowed monasteries, gifted relics to shrines, and cultivated relationships with the papacy. His piety — whether sincere or strategic — helped legitimise his reign and cement his image as a Christian king.</p>
+        </div>
+        <div class="legacy-card" style="transition-delay: 0.2s">
+          <span class="legacy-icon">🌐</span>
+          <h3>European Diplomacy</h3>
+          <p>His 1027 pilgrimage to Rome and attendance at the coronation of Holy Roman Emperor Conrad II elevated England's standing in Europe. He negotiated reduced tolls for English merchants and pilgrims, pioneering the use of diplomacy over force.</p>
+        </div>
+        <div class="legacy-card" style="transition-delay: 0.3s">
+          <span class="legacy-icon">⚓</span>
+          <h3>Naval Power</h3>
+          <p>Cnut built and maintained a professional standing fleet — a houscarl navy — that protected England's coasts and projected power across the North Sea. His investment in naval infrastructure was without parallel in the early medieval world.</p>
+        </div>
+        <div class="legacy-card" style="transition-delay: 0.4s">
+          <span class="legacy-icon">🏛️</span>
+          <h3>Administrative Innovation</h3>
+          <p>He retained and expanded the Anglo-Saxon system of shires and earldoms, blending Viking personal loyalty networks with English administrative traditions. The resulting hybrid proved remarkably durable and outlasted his dynasty.</p>
+        </div>
+        <div class="legacy-card" style="transition-delay: 0.5s">
+          <span class="legacy-icon">📖</span>
+          <h3>Cultural Memory</h3>
+          <p>The tide legend has made Cnut one of the most enduringly misquoted figures in British history. His image — as both ruthless conqueror and humble monarch — captures a genuine complexity that continues to fascinate historians and storytellers alike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DEATH & BURIAL ───────────────────────────────────── -->
+  <section id="death">
+    <div class="container">
+      <div class="divider"><span class="divider-rune">✦</span></div>
+      <span class="section-label reveal">Death & Burial</span>
+      <h2 class="section-title reveal"><em>The Final</em> Rest</h2>
+      <div class="reveal">
+        <p>
+          Cnut died at Shaftesbury, Dorset, on <strong>12 November 1035</strong>, at around forty years of age. The cause is unknown; some chronicles suggest illness, others hint at exhaustion from his ceaseless campaigns. His death was premature by any measure — he had ruled England for less than twenty years and his empire was still young.
+        </p>
+        <p>
+          He was buried with great ceremony at the <strong>Old Minster in Winchester</strong>, the ancient capital and spiritual heart of Anglo-Saxon England. After the Norman Conquest, his remains were moved to Winchester Cathedral, where a mortuary chest bearing his name still rests in the presbytery. In 1646, during the English Civil War, Parliamentary soldiers broke into the cathedral and scattered the bones of the medieval kings; some of Cnut's remains are believed to have been mixed with those of other Saxon rulers, a final irony for a king who spent his life seeking to unite peoples.
+        </p>
+        <p>
+          His empire did not survive him. Disagreement over the succession fractured his realm almost immediately. His sons — Harold Harefoot and Harthacnut — fought over England and Denmark, weakening both kingdoms. Within a decade, the old Anglo-Saxon line was restored under Edward the Confessor. Thirty years after Cnut's death, the Norman Conquest transformed England forever. Yet the foundations he laid — in law, in administration, in the Church — endured long after the last Dane left English shores.
+        </p>
+      </div>
+      <div class="divider" style="margin-top:3rem"><span class="divider-rune">✦</span></div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <span class="footer-logo">Cnut the Great</span>
+    <div class="runes">ᚳ ᚾ ᚢ ᛏ</div>
+    <p>c. 990 — 12 November 1035 &nbsp;·&nbsp; King of England, Denmark, Norway & Parts of Sweden</p>
+    <p style="margin-top:0.5rem">Rex totius Angliæ et Denemarciæ et Norreganorum et partis Suanorum</p>
+  </footer>
+
+  <script>
+    // ── CURSOR ──────────────────────────────────────────────
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      dot.style.left  = e.clientX + 'px';
+      dot.style.top   = e.clientY + 'px';
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .kingdom-card, .legacy-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '50px'; ring.style.height = '50px'; ring.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '32px'; ring.style.height = '32px'; ring.style.opacity = '0.7';
+      });
+    });
+
+    // ── NAVBAR SCROLL ────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // ── SCROLL REVEAL ────────────────────────────────────────
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .timeline-item, .legacy-card').forEach(el => observer.observe(el));
+
+    // ── COUNT-UP NUMBERS ─────────────────────────────────────
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.count;
+        let current = 0;
+        const step  = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current;
+          if (current >= target) clearInterval(timer);
+        }, 40);
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+    // ── WAVE CANVAS ──────────────────────────────────────────
+    (function () {
+      const canvas = document.getElementById('waveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W, H, t = 0;
+
+      function resize() {
+        W = canvas.width  = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        const waveBase = H * 0.6;
+
+        for (let w = 0; w < 4; w++) {
+          const amp   = 18 + w * 6;
+          const speed = 0.025 - w * 0.004;
+          const yOff  = w * 18;
+          const alpha = 0.18 + w * 0.06;
+          ctx.beginPath();
+          ctx.moveTo(0, waveBase + yOff);
+          for (let x = 0; x <= W; x += 4) {
+            const y = waveBase + yOff + Math.sin((x / W) * Math.PI * 4 + t * (1 + w * 0.3)) * amp
+                    + Math.cos((x / W) * Math.PI * 2 - t * 0.5) * (amp * 0.4);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+          const grad = ctx.createLinearGradient(0, waveBase, 0, H);
+          grad.addColorStop(0, `rgba(26,90,140,${alpha})`);
+          grad.addColorStop(1, `rgba(5,16,28,${alpha * 0.5})`);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+
+        // foam lines
+        ctx.strokeStyle = 'rgba(200,180,140,0.12)';
+        ctx.lineWidth = 1.5;
+        for (let w = 0; w < 3; w++) {
+          const amp  = 14 + w * 8;
+          const yOff = w * 20 + H * 0.58;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 3) {
+            const y = yOff + Math.sin((x / W) * Math.PI * 5 + t * (0.8 + w * 0.2)) * amp;
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        t += 0.018;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>
